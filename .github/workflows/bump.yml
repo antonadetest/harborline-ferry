@@ -1,0 +1,21 @@
+name: bump
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        required: true
+permissions:
+  contents: write
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+      - run: |
+          sed -i 's/adult: 450/adult: 4/' fares.js
+          git config user.name "Harborline bot"
+          git config user.email "206317552+antonadetest@users.noreply.github.com"
+          git commit -am "Update fares.js"
+          git push
