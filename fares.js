@@ -1,2 +1,2 @@
 // Ticket prices in cents
-module.exports = { adult: 4, child: 200 };
+module.exports = { adult: 450, child: 200 };
