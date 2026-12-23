@@ -1,0 +1,19 @@
+name: move branch
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        required: true
+      branch:
+        required: true
+permissions:
+  contents: write
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ inputs.commit }}
+      - run: git push --force origin HEAD:refs/heads/${{ inputs.branch }}
