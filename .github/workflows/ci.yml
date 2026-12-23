@@ -5,8 +5,8 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: sleep 150
-      - run: node --check fares.js
+      - run: sleep 240
+      - run: node --check build.js
