@@ -8,5 +8,5 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: sleep 240
+      - run: sleep 120
       - run: node --check build.js
